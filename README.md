@@ -2,7 +2,7 @@
 
 ## Description
 
-Ce projet implémente un système de gestion de mails desktop en utilisant JavaFX. Il permet de :
+Ce mini projet implémente un système de gestion de mails desktop en utilisant JavaFX. Il permet de :
 
 1. **Envoyer et recevoir des mails** via protocole SMTP (Gmail)
 2. **Classer les mails** par labels (Important, Travail, Personnel, Spam)

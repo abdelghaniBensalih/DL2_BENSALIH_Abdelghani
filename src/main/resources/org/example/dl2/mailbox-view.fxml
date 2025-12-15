@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.dl2.MailBoxController">
+    <top>
+        <VBox style="-fx-background-color: #f0f0f0;" spacing="10">
+            <padding><Insets top="10" left="10" right="10" bottom="10"/></padding>
+            <HBox spacing="10">
+                <Label text="Rechercher par label:" />
+                <TextField fx:id="searchField" prefWidth="200"/>
+                <Button text="Rechercher" onAction="#searchMails" style="-fx-font-size: 12;"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <HBox spacing="10">
+            <padding><Insets all="10"/></padding>
+
+            <VBox prefWidth="300" spacing="10" HBox.hgrow="ALWAYS">
+                <Label text="Messages:" style="-fx-font-weight: bold; -fx-font-size: 14;"/>
+                <ListView fx:id="mailListView" prefHeight="500" VBox.vgrow="ALWAYS"/>
+            </VBox>
+
+            <VBox spacing="10" HBox.hgrow="ALWAYS">
+                <TabPane tabClosingPolicy="UNAVAILABLE">
+                    <Tab text="Lire Mail" closable="false">
+                        <VBox spacing="10">
+                            <padding><Insets all="10"/></padding>
+                            <TextArea fx:id="mailContent" prefHeight="400" wrapText="true" editable="false" VBox.vgrow="ALWAYS"/>
+                        </VBox>
+                    </Tab>
+
+                    <Tab text="Envoyer Mail" closable="false">
+                        <VBox spacing="10">
+                            <padding><Insets all="10"/></padding>
+                            <HBox spacing="10">
+                                <Label text="A:" prefWidth="50"/>
+                                <TextField fx:id="toField" HBox.hgrow="ALWAYS" promptText="Recipient email"/>
+                            </HBox>
+                            <HBox spacing="10">
+                                <Label text="Sujet:" prefWidth="50"/>
+                                <TextField fx:id="subjectField" HBox.hgrow="ALWAYS" promptText="Mail subject"/>
+                            </HBox>
+                            <Label text="Label:" style="-fx-font-weight: bold;"/>
+                            <ComboBox fx:id="labelComboBox" prefWidth="200"/>
+                            <Label text="Contenu:" style="-fx-font-weight: bold;"/>
+                            <TextArea fx:id="contentField" prefHeight="250" wrapText="true" promptText="Write your mail here" VBox.vgrow="ALWAYS"/>
+                            <Button text="Envoyer" onAction="#sendMail" style="-fx-font-size: 12; -fx-padding: 10;"/>
+                        </VBox>
+                    </Tab>
+
+                    <Tab text="Inbox" closable="false">
+                        <VBox spacing="10" onMouseClicked="#loadInbox">
+                            <padding><Insets all="10"/></padding>
+                            <Button text="Charger Inbox" onAction="#loadInbox" style="-fx-font-size: 12; -fx-padding: 10;"/>
+                            <Label text="Double cliquez sur un mail pour voir les details"/>
+                        </VBox>
+                    </Tab>
+
+                    <Tab text="Outbox" closable="false">
+                        <VBox spacing="10">
+                            <padding><Insets all="10"/></padding>
+                            <Button text="Charger Outbox" onAction="#loadOutbox" style="-fx-font-size: 12; -fx-padding: 10;"/>
+                            <Label text="Mails envoyes"/>
+                        </VBox>
+                    </Tab>
+                </TabPane>
+            </VBox>
+        </HBox>
+    </center>
+
+    <bottom>
+        <HBox style="-fx-background-color: #f0f0f0; -fx-border-color: #cccccc; -fx-border-width: 1 0 0 0;">
+            <padding><Insets all="10"/></padding>
+            <Label text="MailBox Manager - Java FX + JavaMail + JDBC"/>
+        </HBox>
+    </bottom>
+</BorderPane>
